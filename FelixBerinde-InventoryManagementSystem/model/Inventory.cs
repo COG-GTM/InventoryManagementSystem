@@ -15,6 +15,8 @@ namespace FelixBerinde_InventoryManagementSystem.model
         public static BindingList<Part> AllParts = new BindingList<Part>();
         public static BindingList<Product> Products = new BindingList<Product>();
 
+        private static int lastPartId;
+        private static int lastProductId;
 
         //create test data
         public static bool ranFakeData = false;
@@ -93,6 +95,8 @@ namespace FelixBerinde_InventoryManagementSystem.model
                 Products.Add(motorcycle);
                 Products.Add(boat);
                 Products.Add(plane);
+                lastPartId = Math.Max(lastPartId, AllParts.Max(part => part.PartID));
+                lastProductId = Math.Max(lastProductId, Products.Max(product => product.ProductID));
                 ranFakeData = true;
             }
         }
@@ -101,6 +105,7 @@ namespace FelixBerinde_InventoryManagementSystem.model
 
         public static void addPart(Part part)
         {
+            part.PartID = checked(++lastPartId);
             AllParts.Add(part);
         }
         
@@ -137,6 +142,7 @@ namespace FelixBerinde_InventoryManagementSystem.model
 
         public static void addProduct(Product product)
         {
+            product.ProductID = checked(++lastProductId);
             Products.Add(product);
         }
 

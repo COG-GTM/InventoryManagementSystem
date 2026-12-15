@@ -100,9 +100,6 @@ namespace FelixBerinde_InventoryManagementSystem
                 return;
             }
 
-            //Random rnd = new Random();
-            int num = Inventory.Products.Count + 1;
-
             var name = nameBox.Text;
 
             var inventory = int.Parse(inventoryBox.Text);
@@ -116,7 +113,6 @@ namespace FelixBerinde_InventoryManagementSystem
 
             var tempProduct = new Product()
             {
-                ProductID = num,
                 Name = name,
                 InStock = inventory,
                 Max = max, 
@@ -129,11 +125,10 @@ namespace FelixBerinde_InventoryManagementSystem
             {
                 Part tempPart = (Part)row.DataBoundItem;
                 tempProduct.AssociatedParts.Add(tempPart);
-                ++(num);
             }
 
 
-            Inventory.Products.Add(tempProduct);
+            Inventory.addProduct(tempProduct);
 
             this.Hide();
             MainScreen mainScreen = new MainScreen();

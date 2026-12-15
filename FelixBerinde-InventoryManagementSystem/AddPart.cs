@@ -56,8 +56,6 @@ namespace FelixBerinde_InventoryManagementSystem
             }
 
 
-            int num = Inventory.AllParts.Count + 1;
-
             var name = nameBox.Text;
 
             var inventory = int.Parse(inventoryBox.Text);
@@ -76,7 +74,6 @@ namespace FelixBerinde_InventoryManagementSystem
 
                 var tempInHousePart = new Inhouse
                 {
-                    PartID = num,
                     Name = name,
                     InStock = inventory,
                     MachineID = machineID,
@@ -86,13 +83,11 @@ namespace FelixBerinde_InventoryManagementSystem
                 };
 
                 Inventory.addPart(tempInHousePart);
-                ++(num);
             }
             else
             {
                 var tempOutSourcedPart = new Outsourced
                 {
-                    PartID = num,
                     Name = name,
                     InStock = inventory,
                     CompanyName = machineIDBox.Text,
@@ -102,7 +97,6 @@ namespace FelixBerinde_InventoryManagementSystem
                 };
 
                 Inventory.addPart(tempOutSourcedPart);
-                ++(num);
             }
 
             this.Hide();
